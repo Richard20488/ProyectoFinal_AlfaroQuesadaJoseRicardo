@@ -1,0 +1,55 @@
+@model IEnumerable<ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Carrera>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CodigoCarrera)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cupos)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Requisitos)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.CodigoCarrera)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Cupos)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Requisitos)
+            </td>
+            
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CarreraId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CarreraId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CarreraId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

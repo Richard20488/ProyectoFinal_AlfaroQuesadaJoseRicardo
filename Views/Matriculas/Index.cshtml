@@ -1,0 +1,65 @@
+@model IEnumerable<ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Matricula>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CodigoMatricula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaMatricula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EstudianteId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estudiante)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CursoId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Curso)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.CodigoMatricula)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FechaMatricula)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.EstudianteId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Estudiante)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CursoId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Curso)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MatriculaId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MatriculaId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MatriculaId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
