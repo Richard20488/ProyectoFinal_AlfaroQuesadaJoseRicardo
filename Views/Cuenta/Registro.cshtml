@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<div class="container mt-5 mb-5" style="max-width: 500px;">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Crear cuenta de estudiante</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form asp-controller="Cuenta" asp-action="Registro" method="post">
+            <div class="mb-3">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" name="nombreCompleto" class="form-control" maxlength="100" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" name="email" class="form-control" maxlength="100" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Carrera</label>
+                <select name="carreraId" class="form-select" asp-items="ViewBag.Carreras" required>
+                    <option value="">Seleccione una carrera</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" minlength="8" required />
+                <small class="text-muted">Mínimo 8 caracteres, incluyendo mayúscula, minúscula y número.</small>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Registrarme</button>
+        </form>
+
+        <p class="text-center mt-3">
+            ¿Ya tienes cuenta? <a asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a>
+        </p>
+    </div>
+</div>

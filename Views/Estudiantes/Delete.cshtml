@@ -1,0 +1,55 @@
+
+@model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Eliminar estudiante";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2>Eliminar estudiante</h2>
+        <p class="text-muted">Confirma si deseas eliminar este estudiante.</p>
+        <hr />
+
+        <div class="alert alert-danger">
+            ¿Estás seguro de que deseas eliminar este estudiante? Esta acción no se puede deshacer.
+        </div>
+
+        <dl class="row mb-4">
+            <dt class="col-sm-4">Código de estudiante</dt>
+            <dd class="col-sm-8">
+                @(string.IsNullOrEmpty(Model.CodigoEstudiante) ? "Pendiente" : Model.CodigoEstudiante)
+            </dd>
+
+            <dt class="col-sm-4">Nombre completo</dt>
+            <dd class="col-sm-8">@Model.NombreCompleto</dd>
+
+            <dt class="col-sm-4">Correo electrónico</dt>
+            <dd class="col-sm-8">@Model.Correo</dd>
+
+            <dt class="col-sm-4">Teléfono</dt>
+            <dd class="col-sm-8">
+                @(string.IsNullOrEmpty(Model.Telefono) ? "Pendiente" : Model.Telefono)
+            </dd>
+
+            <dt class="col-sm-4">Carrera</dt>
+            <dd class="col-sm-8">
+                @(Model.Carrera?.Nombre ?? "No disponible")
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" asp-route-estudianteid="@Model.EstudianteId" method="post">
+            <input type="hidden" asp-for="EstudianteId" />
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">
+                    Eliminar estudiante
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,8 +1,66 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="pagina-inicio">
+
+    <div class="contenedor-carreras">
+
+        <!-- Ingeniería en Software -->
+        <div class="tarjeta-carrera">
+            <h3>Ingeniería en Software</h3>
+
+            <img src="~/images/Ing.-Sistemas-de-Computacion-1.jpg" alt="Ingeniería en Software" />
+
+            <p>
+                El mundo corporativo demanda tecnologías que transformen
+                la experiencia digital de las organizaciones, al mismo
+                tiempo que potencian su productividad, competitividad
+                en el mercado y proceso de desarrollo.
+            </p>
+
+            <a asp-controller="Carreras" asp-action="Index" class="btn-conocer">
+                Conoce más
+            </a>
+        </div>
+
+        <!-- Diseño publicitario -->
+        <div class="tarjeta-carrera">
+            <h3>Diseño publicitario</h3>
+
+            <img src="~/images/diseno.jpg" alt="Diseño publicitario" />
+
+            <p>
+                Si sos de las personas que les gusta crear diseños o
+                dibujos a mano o con la computadora, te interesa la
+                tecnología y te llama la atención la comunicación
+                comercial, definitivamente Diseño Publicitario es para vos.
+            </p>
+
+            <a asp-controller="Carreras" asp-action="Index" class="btn-conocer">
+                Conoce más
+            </a>
+        </div>
+
+        <!-- Enseñanza del inglés -->
+        <div class="tarjeta-carrera">
+            <h3>Enseñanza del inglés</h3>
+
+            <img src="~/images/ingles.jpg" alt="Enseñanza del inglés" />
+
+            <p>
+                Si te sentís atraído por el idioma inglés y la educación
+                te contamos cómo es nuestro Bachillerato en la Enseñanza
+                del Inglés para que empecés a darle mundo a tu ingenio
+                con nosotros.
+            </p>
+
+            <a asp-controller="Carreras" asp-action="Index" class="btn-conocer">
+                Conoce más
+            </a>
+        </div>
+
+    </div>
+
 </div>

@@ -1,0 +1,22 @@
+
+@{
+    ViewData["Title"] = "Crear estudiante";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto text-center" style="max-width: 600px;">
+        <h2>Registro de estudiantes</h2>
+
+        <p class="text-muted mt-3">
+            Los estudiantes deben registrarse mediante el formulario de registro de la plataforma.
+        </p>
+
+        <a asp-controller="Cuenta" asp-action="Registro" class="btn btn-success mt-3">
+            Ir al registro
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary mt-2">
+            Volver
+        </a>
+    </div>
+</div>

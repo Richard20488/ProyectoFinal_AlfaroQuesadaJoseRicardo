@@ -1,46 +1,70 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ProyectoFinal_AlfaroQuesadaJoseRicardo</title>
+    <title>@ViewData["Title"] - Universidad Fidélitas</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/ProyectoFinal_AlfaroQuesadaJoseRicardo.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ProyectoFinal_AlfaroQuesadaJoseRicardo</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        <nav class="menu-principal">
+            <div class="menu-contenedor">
+                <a class="nombre-universidad" asp-controller="Home" asp-action="Index">
+                    UNIVERSIDAD FIDÉLITAS
+                </a>
+
+                <div class="menu-enlaces">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        @if (User.IsInRole("Administrador"))
+                        {
+                            <a asp-controller="Carreras" asp-action="Index">CARRERAS</a>
+                            <a asp-controller="Docentes" asp-action="Index">DOCENTES</a>
+                            <a asp-controller="Estudiantes" asp-action="Index">ESTUDIANTES</a>
+                            <a asp-controller="Cursos" asp-action="Index">CURSOS</a>
+                        }
+
+                        @if (User.IsInRole("Estudiante"))
+                        {
+                            <a asp-controller="Matriculas" asp-action="Index">MATRICULAR</a>
+                        }
+
+                        <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="boton-menu boton-cerrar">
+                                CERRAR SESIÓN
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="boton-menu boton-iniciar" asp-controller="Cuenta" asp-action="Login">
+                            INICIAR SESIÓN
+                        </a>
+
+                        <a class="boton-menu boton-registrar" asp-controller="Cuenta" asp-action="Registro">
+                            REGISTRARSE
+                        </a>
+                    }
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ProyectoFinal_AlfaroQuesadaJoseRicardo - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main role="main" class="contenido-principal">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-principal">
+        <div>
+            &copy; 2026 - Universidad Fidélitas -
+            <a asp-controller="Home" asp-action="Privacy">Privacidad</a>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,0 +1,46 @@
+
+@model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Docente
+
+@{
+    ViewData["Title"] = "Eliminar docente";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2>Eliminar docente</h2>
+        <p class="text-muted">Confirma si deseas eliminar este docente del sistema.</p>
+        <hr />
+
+        <div class="alert alert-danger">
+            ¿Estás seguro de que deseas eliminar este docente? Esta acción no se puede deshacer.
+        </div>
+
+        <dl class="row mb-4">
+            <dt class="col-sm-4">Código de docente</dt>
+            <dd class="col-sm-8">@Model.CodigoDocente</dd>
+
+            <dt class="col-sm-4">Nombre completo</dt>
+            <dd class="col-sm-8">@Model.NombreCompleto</dd>
+
+            <dt class="col-sm-4">Correo electrónico</dt>
+            <dd class="col-sm-8">@Model.Correo</dd>
+
+            <dt class="col-sm-4">Teléfono</dt>
+            <dd class="col-sm-8">@Model.Telefono</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="DocenteId" />
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">
+                    Eliminar docente
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,48 @@
+
+@model IEnumerable<ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Estudiante>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<div class="container mt-4 mb-5">
+    <h2>Estudiantes registrados</h2>
+    <p class="text-muted">Consulta y administra los estudiantes que han creado una cuenta.</p>
+
+    <div class="table-responsive bg-white rounded shadow p-3">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre completo</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Carrera</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@(string.IsNullOrWhiteSpace(item.CodigoEstudiante) ? "Pendiente" : item.CodigoEstudiante)</td>
+                        <td>@item.NombreCompleto</td>
+                        <td>@item.Correo</td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Telefono) ? "Pendiente" : item.Telefono)</td>
+                        <td>@item.Carrera.Nombre</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-estudianteid="@item.EstudianteId">Editar</a> |
+                            <a asp-action="Details" asp-route-estudianteid="@item.EstudianteId">Detalles</a> |
+                            <a asp-action="Delete" asp-route-estudianteid="@item.EstudianteId">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @if (!Model.Any())
+        {
+            <p class="text-center text-muted">Todavía no hay estudiantes registrados.</p>
+        }
+    </div>
+</div>

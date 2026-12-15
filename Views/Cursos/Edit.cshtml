@@ -1,0 +1,76 @@
+
+@model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Curso
+
+@{
+    ViewData["Title"] = "Editar curso";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2>Editar curso</h2>
+        <p class="text-muted">Modifica la información del curso seleccionado.</p>
+        <hr />
+
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="CursoId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="CodigoCurso" class="form-label">Código del curso</label>
+                <input asp-for="CodigoCurso" class="form-control" />
+                <span asp-validation-for="CodigoCurso" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">Nombre del curso</label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nivel" class="form-label">Nivel</label>
+                <input asp-for="Nivel" class="form-control" />
+                <span asp-validation-for="Nivel" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Cupos" class="form-label">Cantidad de cupos</label>
+                <input asp-for="Cupos" type="number" class="form-control" />
+                <span asp-validation-for="Cupos" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CarreraId" class="form-label">Carrera</label>
+                <select asp-for="CarreraId" class="form-select" asp-items="ViewBag.CarreraId">
+                    <option value="">Seleccione una carrera</option>
+                </select>
+                <span asp-validation-for="CarreraId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DocenteId" class="form-label">Docente</label>
+                <select asp-for="DocenteId" class="form-select" asp-items="ViewBag.DocenteId">
+                    <option value="">Seleccione un docente</option>
+                </select>
+                <span asp-validation-for="DocenteId" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Index" class="btn btn-danger">
+                    Volver
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

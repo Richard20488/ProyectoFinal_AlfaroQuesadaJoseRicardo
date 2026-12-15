@@ -1,0 +1,50 @@
+
+@model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Curso
+
+@{
+    ViewData["Title"] = "Detalles del curso";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2>Detalles del curso</h2>
+        <p class="text-muted">Información del curso registrado en el sistema.</p>
+        <hr />
+
+        <dl class="row mb-4">
+            <dt class="col-sm-4">Código del curso</dt>
+            <dd class="col-sm-8">@Model.CodigoCurso</dd>
+
+            <dt class="col-sm-4">Nombre del curso</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Nivel</dt>
+            <dd class="col-sm-8">@Model.Nivel</dd>
+
+            <dt class="col-sm-4">Cupos disponibles</dt>
+            <dd class="col-sm-8">@Model.Cupos</dd>
+
+            <dt class="col-sm-4">Carrera</dt>
+            <dd class="col-sm-8">
+                @(Model.Carrera != null
+                    ? Model.Carrera.CodigoCarrera + " - " + Model.Carrera.Nombre
+                    : "No asignada")
+            </dd>
+
+            <dt class="col-sm-4">Docente</dt>
+            <dd class="col-sm-8">
+                @(Model.Docente?.NombreCompleto ?? "No asignado")
+            </dd>
+        </dl>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.CursoId" class="btn btn-success">
+                Editar
+            </a>
+
+            <a asp-action="Index" class="btn btn-danger">
+                Volver
+            </a>
+        </div>
+    </div>
+</div>

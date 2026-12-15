@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Models
 {
@@ -27,6 +28,8 @@ namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Models
         public int CarreraId { get; set; }
 
         public Carrera Carrera { get; set; } = null!;
+
+        public string? IdentityUserId { get; set; }
 
         public ICollection<Matricula> Matriculas { get; set; }
             = new List<Matricula>();

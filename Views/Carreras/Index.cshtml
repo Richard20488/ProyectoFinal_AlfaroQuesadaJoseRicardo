@@ -1,0 +1,70 @@
+
+@model IEnumerable<ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Carrera>
+
+@{
+    ViewData["Title"] = "Carreras";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2>Administración de carreras</h2>
+            <p class="text-muted mb-0">Consulta y administra las carreras de la universidad.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-success">
+            Crear nueva carrera
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre de la carrera</th>
+                    <th>Cupos</th>
+                    <th>Requisitos</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.CodigoCarrera</td>
+                            <td>@item.Nombre</td>
+                            <td>@item.Cupos</td>
+                            <td>@item.Requisitos</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.CarreraId" class="btn btn-sm btn-success">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.CarreraId" class="btn btn-sm btn-secondary">
+                                        Detalles
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.CarreraId" class="btn btn-sm btn-danger">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Todavía no hay carreras registradas.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

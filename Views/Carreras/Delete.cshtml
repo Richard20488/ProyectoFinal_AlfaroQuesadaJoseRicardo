@@ -1,0 +1,63 @@
+
+@model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Carrera
+
+@{
+    ViewData["Title"] = "Eliminar carrera";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2>Eliminar carrera</h2>
+        <p class="text-muted">Confirma si deseas eliminar la siguiente carrera.</p>
+
+        <div class="alert alert-danger">
+            ¿Estás seguro de que deseas eliminar esta carrera?
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Código de carrera</div>
+            <div class="col-sm-8">@Model.CodigoCarrera</div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Nombre</div>
+            <div class="col-sm-8">@Model.Nombre</div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Cantidad de cupos</div>
+            <div class="col-sm-8">@Model.Cupos</div>
+        </div>
+
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-sm-4 fw-bold">Requisitos</div>
+            <div class="col-sm-8">
+                @(string.IsNullOrWhiteSpace(Model.Requisitos) ? "No especificados" : Model.Requisitos)
+            </div>
+        </div>
+
+        <hr />
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="CarreraId" />
+
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-danger">
+                    Confirmar eliminación
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
