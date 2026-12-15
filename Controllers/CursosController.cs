@@ -1,8 +1,10 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ProyectoFinal_AlfaroQuesadaJoseRicardo.Models;
 using ProyectoFinal_AlfaroQuesadaJoseRicardo.Data;
+using ProyectoFinal_AlfaroQuesadaJoseRicardo.Models;
 
 public class CursosController : Controller
 {
@@ -13,42 +15,71 @@ public class CursosController : Controller
         _context = context;
     }
 
-    // GET: CURSOS
-    public async Task<IActionResult> Index()    
+    private async Task CargarListas(int? carreraId = null, int? docenteId = null)
     {
-        return View(await _context.Cursos.ToListAsync());
+        var carreras = await _context.Carreras
+            .Select(c => new
+            {
+                c.CarreraId,
+                Texto = c.CodigoCarrera + " - " + c.Nombre
+            })
+            .ToListAsync();
+
+        var docentes = await _context.Docentes
+            .Select(d => new
+            {
+                d.DocenteId,
+                Texto = d.CodigoDocente + " - " + d.NombreCompleto
+            })
+            .ToListAsync();
+
+        ViewData["CarreraId"] = new SelectList(
+            carreras, "CarreraId", "Texto", carreraId);
+
+        ViewData["DocenteId"] = new SelectList(
+            docentes, "DocenteId", "Texto", docenteId);
     }
 
-    // GET: CURSOS/Details/5
-    public async Task<IActionResult> Details(int? cursoid)
+    [AllowAnonymous]
+    public async Task<IActionResult> Index()
     {
-        if (cursoid == null)
-        {
+        var cursos = await _context.Cursos
+            .Include(c => c.Carrera)
+            .Include(c => c.Docente)
+            .ToListAsync();
+
+        return View(cursos);
+    }
+
+    [AllowAnonymous]
+    public async Task<IActionResult> Details(int? id)
+    {
+        if (id == null)
             return NotFound();
-        }
 
         var curso = await _context.Cursos
-            .FirstOrDefaultAsync(m => m.CursoId == cursoid);
+            .Include(c => c.Carrera)
+            .Include(c => c.Docente)
+            .FirstOrDefaultAsync(c => c.CursoId == id);
+
         if (curso == null)
-        {
             return NotFound();
-        }
 
         return View(curso);
     }
 
-    // GET: CURSOS/Create
-    public IActionResult Create()
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Create()
     {
+        await CargarListas();
         return View();
     }
 
-    // POST: CURSOS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("CursoId,CodigoCurso,Nombre,Nivel,Cupos,CarreraId,Carrera,DocenteId,Docente,Matriculas")] Curso curso)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Create(
+        [Bind("CodigoCurso,Nombre,Nivel,Cupos,CarreraId,DocenteId")] Curso curso)
     {
         if (ModelState.IsValid)
         {
@@ -56,95 +87,84 @@ public class CursosController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        await CargarListas(curso.CarreraId, curso.DocenteId);
         return View(curso);
     }
 
-    // GET: CURSOS/Edit/5
-    public async Task<IActionResult> Edit(int? cursoid)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (cursoid == null)
-        {
+        if (id == null)
             return NotFound();
-        }
 
-        var curso = await _context.Cursos.FindAsync(cursoid);
+        var curso = await _context.Cursos.FindAsync(id);
+
         if (curso == null)
-        {
             return NotFound();
-        }
+
+        await CargarListas(curso.CarreraId, curso.DocenteId);
         return View(curso);
     }
 
-    // POST: CURSOS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? cursoid, [Bind("CursoId,CodigoCurso,Nombre,Nivel,Cupos,CarreraId,Carrera,DocenteId,Docente,Matriculas")] Curso curso)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Edit(
+        [Bind("CursoId,CodigoCurso,Nombre,Nivel,Cupos,CarreraId,DocenteId")] Curso curso)
     {
-        if (cursoid != curso.CursoId)
-        {
-            return NotFound();
-        }
-
         if (ModelState.IsValid)
         {
-            try
-            {
-                _context.Update(curso);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!CursoExists(curso.CursoId))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            var cursoExistente = await _context.Cursos.FindAsync(curso.CursoId);
+
+            if (cursoExistente == null)
+                return NotFound();
+
+            cursoExistente.CodigoCurso = curso.CodigoCurso;
+            cursoExistente.Nombre = curso.Nombre;
+            cursoExistente.Nivel = curso.Nivel;
+            cursoExistente.Cupos = curso.Cupos;
+            cursoExistente.CarreraId = curso.CarreraId;
+            cursoExistente.DocenteId = curso.DocenteId;
+
+            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        await CargarListas(curso.CarreraId, curso.DocenteId);
         return View(curso);
     }
 
-    // GET: CURSOS/Delete/5
-    public async Task<IActionResult> Delete(int? cursoid)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (cursoid == null)
-        {
+        if (id == null)
             return NotFound();
-        }
 
         var curso = await _context.Cursos
-            .FirstOrDefaultAsync(m => m.CursoId == cursoid);
+            .Include(c => c.Carrera)
+            .Include(c => c.Docente)
+            .FirstOrDefaultAsync(c => c.CursoId == id);
+
         if (curso == null)
-        {
             return NotFound();
-        }
 
         return View(curso);
     }
 
-    // POST: CURSOS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? cursoid)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var curso = await _context.Cursos.FindAsync(cursoid);
+        var curso = await _context.Cursos.FindAsync(id);
+
         if (curso != null)
         {
             _context.Cursos.Remove(curso);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
-    }
-
-    private bool CursoExists(int? cursoid)
-    {
-        return _context.Cursos.Any(e => e.CursoId == cursoid);
     }
 }

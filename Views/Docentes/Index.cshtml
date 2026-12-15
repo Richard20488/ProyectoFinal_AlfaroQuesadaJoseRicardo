@@ -1,59 +1,70 @@
+
 @model IEnumerable<ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Docente>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Docentes";
 }
 
-<h1>Index</h1>
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2>Administración de docentes</h2>
+            <p class="text-muted mb-0">Consulta y administra los docentes de la universidad.</p>
+        </div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.CodigoDocente)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.NombreCompleto)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Correo)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Telefono)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Cursos)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.CodigoDocente)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.NombreCompleto)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Correo)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Telefono)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Cursos)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.DocenteId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.DocenteId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.DocenteId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+        <a asp-action="Create" class="btn btn-success">
+            Registrar nuevo docente
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre completo</th>
+                    <th>Correo electrónico</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.CodigoDocente</td>
+                            <td>@item.NombreCompleto</td>
+                            <td>@item.Correo</td>
+                            <td>@item.Telefono</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.DocenteId" class="btn btn-sm btn-success">
+                                        Editar
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.DocenteId" class="btn btn-sm btn-secondary">
+                                        Detalles
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.DocenteId" class="btn btn-sm btn-danger">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Todavía no hay docentes registrados.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

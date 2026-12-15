@@ -1,64 +1,57 @@
+
 @model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Estudiante
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar estudiante";
 }
 
-<h1>Edit</h1>
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4" style="max-width: 600px;">
+        <h2>Editar estudiante</h2>
+        <hr />
 
-<h4>Estudiante</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="Edit" asp-route-estudianteid="@Model.EstudianteId" method="post">
             <input type="hidden" asp-for="EstudianteId" />
-            <div class="form-group">
-                <label asp-for="CodigoEstudiante" class="control-label"></label>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="CodigoEstudiante" class="form-label">Código de estudiante</label>
                 <input asp-for="CodigoEstudiante" class="form-control" />
                 <span asp-validation-for="CodigoEstudiante" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="NombreCompleto" class="control-label"></label>
+
+            <div class="mb-3">
+                <label asp-for="NombreCompleto" class="form-label">Nombre completo</label>
                 <input asp-for="NombreCompleto" class="form-control" />
                 <span asp-validation-for="NombreCompleto" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Correo" class="control-label"></label>
+
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label">Correo electrónico</label>
                 <input asp-for="Correo" class="form-control" />
                 <span asp-validation-for="Correo" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Telefono" class="control-label"></label>
+
+            <div class="mb-3">
+                <label asp-for="Telefono" class="form-label">Teléfono</label>
                 <input asp-for="Telefono" class="form-control" />
                 <span asp-validation-for="Telefono" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="CarreraId" class="control-label"></label>
-                <input asp-for="CarreraId" class="form-control" />
-                <span asp-validation-for="CarreraId" class="text-danger"></span>
+
+            <div class="mb-3">
+                <label class="form-label">Carrera</label>
+                <input value="@Model.Carrera.Nombre" class="form-control" readonly />
             </div>
-            <div class="form-group">
-                <label asp-for="Carrera" class="control-label"></label>
-                <input asp-for="Carrera" class="form-control" />
-                <span asp-validation-for="Carrera" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Matriculas" class="control-label"></label>
-                <input asp-for="Matriculas" class="form-control" />
-                <span asp-validation-for="Matriculas" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
+
+            <button type="submit" class="btn btn-success">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-secondary">Volver</a>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

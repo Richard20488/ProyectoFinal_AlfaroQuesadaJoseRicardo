@@ -1,80 +1,50 @@
+
 @model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Curso
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalles del curso";
 }
 
-<h1>Details</h1>
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <h2>Detalles del curso</h2>
+        <p class="text-muted">Información del curso registrado en el sistema.</p>
+        <hr />
 
-<div>
-    <h4>Curso</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CodigoCurso)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CodigoCurso)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nombre)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nivel)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nivel)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cupos)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cupos)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CarreraId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CarreraId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Carrera)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Carrera)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DocenteId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DocenteId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Docente)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Docente)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Matriculas)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Matriculas)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.CursoId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+        <dl class="row mb-4">
+            <dt class="col-sm-4">Código del curso</dt>
+            <dd class="col-sm-8">@Model.CodigoCurso</dd>
+
+            <dt class="col-sm-4">Nombre del curso</dt>
+            <dd class="col-sm-8">@Model.Nombre</dd>
+
+            <dt class="col-sm-4">Nivel</dt>
+            <dd class="col-sm-8">@Model.Nivel</dd>
+
+            <dt class="col-sm-4">Cupos disponibles</dt>
+            <dd class="col-sm-8">@Model.Cupos</dd>
+
+            <dt class="col-sm-4">Carrera</dt>
+            <dd class="col-sm-8">
+                @(Model.Carrera != null
+                    ? Model.Carrera.CodigoCarrera + " - " + Model.Carrera.Nombre
+                    : "No asignada")
+            </dd>
+
+            <dt class="col-sm-4">Docente</dt>
+            <dd class="col-sm-8">
+                @(Model.Docente?.NombreCompleto ?? "No asignado")
+            </dd>
+        </dl>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.CursoId" class="btn btn-success">
+                Editar
+            </a>
+
+            <a asp-action="Index" class="btn btn-danger">
+                Volver
+            </a>
+        </div>
+    </div>
 </div>

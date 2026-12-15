@@ -1,150 +1,119 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ProyectoFinal_AlfaroQuesadaJoseRicardo.Models;
 using ProyectoFinal_AlfaroQuesadaJoseRicardo.Data;
+using ProyectoFinal_AlfaroQuesadaJoseRicardo.Models;
 
-public class EstudiantesController : Controller
+namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Controllers
 {
-    private readonly ApplicationDbContext _context;
-
-    public EstudiantesController(ApplicationDbContext context)
+    [Authorize(Roles = "Administrador")]
+    public class EstudiantesController : Controller
     {
-        _context = context;
-    }
+        private readonly ApplicationDbContext _context;
 
-    // GET: ESTUDIANTES
-    public async Task<IActionResult> Index()    
-    {
-        return View(await _context.Estudiantes.ToListAsync());
-    }
-
-    // GET: ESTUDIANTES/Details/5
-    public async Task<IActionResult> Details(int? estudianteid)
-    {
-        if (estudianteid == null)
+        public EstudiantesController(ApplicationDbContext context)
         {
-            return NotFound();
+            _context = context;
         }
 
-        var estudiante = await _context.Estudiantes
-            .FirstOrDefaultAsync(m => m.EstudianteId == estudianteid);
-        if (estudiante == null)
+        public async Task<IActionResult> Index()
         {
-            return NotFound();
+            var estudiantes = await _context.Estudiantes
+                .Include(e => e.Carrera)
+                .OrderBy(e => e.NombreCompleto)
+                .ToListAsync();
+
+            return View(estudiantes);
         }
 
-        return View(estudiante);
-    }
-
-    // GET: ESTUDIANTES/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
-
-    // POST: ESTUDIANTES/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("EstudianteId,CodigoEstudiante,NombreCompleto,Correo,Telefono,CarreraId,Carrera,Matriculas")] Estudiante estudiante)
-    {
-        if (ModelState.IsValid)
+        public async Task<IActionResult> Details(int? estudianteid)
         {
-            _context.Add(estudiante);
+            if (estudianteid == null)
+                return NotFound();
+
+            var estudiante = await _context.Estudiantes
+                .Include(e => e.Carrera)
+                .FirstOrDefaultAsync(e => e.EstudianteId == estudianteid);
+
+            if (estudiante == null)
+                return NotFound();
+
+            return View(estudiante);
+        }
+
+        public async Task<IActionResult> Edit(int? estudianteid)
+        {
+            if (estudianteid == null)
+                return NotFound();
+
+            var estudiante = await _context.Estudiantes
+                .Include(e => e.Carrera)
+                .FirstOrDefaultAsync(e => e.EstudianteId == estudianteid);
+
+            if (estudiante == null)
+                return NotFound();
+
+            return View(estudiante);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(
+            int estudianteid,
+            [Bind("EstudianteId,CodigoEstudiante,NombreCompleto,Correo,Telefono")] Estudiante datos)
+        {
+            var estudiante = await _context.Estudiantes
+                .FirstOrDefaultAsync(e => e.EstudianteId == estudianteid);
+
+            if (estudiante == null)
+                return NotFound();
+
+            if (!ModelState.IsValid)
+            {
+                datos.CarreraId = estudiante.CarreraId;
+                datos.Carrera = await _context.Carreras.FindAsync(estudiante.CarreraId);
+                return View(datos);
+            }
+
+            estudiante.CodigoEstudiante = datos.CodigoEstudiante;
+            estudiante.NombreCompleto = datos.NombreCompleto;
+            estudiante.Correo = datos.Correo;
+            estudiante.Telefono = datos.Telefono;
+
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
-        return View(estudiante);
-    }
 
-    // GET: ESTUDIANTES/Edit/5
-    public async Task<IActionResult> Edit(int? estudianteid)
-    {
-        if (estudianteid == null)
+        public async Task<IActionResult> Delete(int? estudianteid)
         {
-            return NotFound();
+            if (estudianteid == null)
+                return NotFound();
+
+            var estudiante = await _context.Estudiantes
+                .Include(e => e.Carrera)
+                .FirstOrDefaultAsync(e => e.EstudianteId == estudianteid);
+
+            if (estudiante == null)
+                return NotFound();
+
+            return View(estudiante);
         }
 
-        var estudiante = await _context.Estudiantes.FindAsync(estudianteid);
-        if (estudiante == null)
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int? estudianteid)
         {
-            return NotFound();
-        }
-        return View(estudiante);
-    }
+            var estudiante = await _context.Estudiantes.FindAsync(estudianteid);
 
-    // POST: ESTUDIANTES/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? estudianteid, [Bind("EstudianteId,CodigoEstudiante,NombreCompleto,Correo,Telefono,CarreraId,Carrera,Matriculas")] Estudiante estudiante)
-    {
-        if (estudianteid != estudiante.EstudianteId)
-        {
-            return NotFound();
-        }
-
-        if (ModelState.IsValid)
-        {
-            try
+            if (estudiante != null)
             {
-                _context.Update(estudiante);
+                _context.Estudiantes.Remove(estudiante);
                 await _context.SaveChangesAsync();
             }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!EstudianteExists(estudiante.EstudianteId))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+
             return RedirectToAction(nameof(Index));
         }
-        return View(estudiante);
-    }
-
-    // GET: ESTUDIANTES/Delete/5
-    public async Task<IActionResult> Delete(int? estudianteid)
-    {
-        if (estudianteid == null)
-        {
-            return NotFound();
-        }
-
-        var estudiante = await _context.Estudiantes
-            .FirstOrDefaultAsync(m => m.EstudianteId == estudianteid);
-        if (estudiante == null)
-        {
-            return NotFound();
-        }
-
-        return View(estudiante);
-    }
-
-    // POST: ESTUDIANTES/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? estudianteid)
-    {
-        var estudiante = await _context.Estudiantes.FindAsync(estudianteid);
-        if (estudiante != null)
-        {
-            _context.Estudiantes.Remove(estudiante);
-        }
-
-        await _context.SaveChangesAsync();
-        return RedirectToAction(nameof(Index));
-    }
-
-    private bool EstudianteExists(int? estudianteid)
-    {
-        return _context.Estudiantes.Any(e => e.EstudianteId == estudianteid);
     }
 }

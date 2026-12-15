@@ -1,4 +1,5 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinal_AlfaroQuesadaJoseRicardo.Models;
@@ -13,42 +14,38 @@ public class CarrerasController : Controller
         _context = context;
     }
 
-    // GET: CARRERAS
-    public async Task<IActionResult> Index()    
+    [AllowAnonymous]
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Carreras.ToListAsync());
     }
 
-    // GET: CARRERAS/Details/5
-    public async Task<IActionResult> Details(int? carreraid)
+    [AllowAnonymous]
+    public async Task<IActionResult> Details(int? id)
     {
-        if (carreraid == null)
-        {
+        if (id == null)
             return NotFound();
-        }
 
         var carrera = await _context.Carreras
-            .FirstOrDefaultAsync(m => m.CarreraId == carreraid);
+            .FirstOrDefaultAsync(m => m.CarreraId == id);
+
         if (carrera == null)
-        {
             return NotFound();
-        }
 
         return View(carrera);
     }
 
-    // GET: CARRERAS/Create
+    [Authorize(Roles = "Administrador")]
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: CARRERAS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("CarreraId,CodigoCarrera,Nombre,Cupos,Requisitos,Estudiantes,Cursos")] Carrera carrera)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Create(
+        [Bind("CodigoCarrera,Nombre,Cupos,Requisitos")] Carrera carrera)
     {
         if (ModelState.IsValid)
         {
@@ -56,36 +53,33 @@ public class CarrerasController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
         return View(carrera);
     }
 
-    // GET: CARRERAS/Edit/5
-    public async Task<IActionResult> Edit(int? carreraid)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Edit(int? id)
     {
-        if (carreraid == null)
-        {
+        if (id == null)
             return NotFound();
-        }
 
-        var carrera = await _context.Carreras.FindAsync(carreraid);
+        var carrera = await _context.Carreras.FindAsync(id);
+
         if (carrera == null)
-        {
             return NotFound();
-        }
+
         return View(carrera);
     }
 
-    // POST: CARRERAS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? carreraid, [Bind("CarreraId,CodigoCarrera,Nombre,Cupos,Requisitos,Estudiantes,Cursos")] Carrera carrera)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Edit(
+        int id,
+        [Bind("CarreraId,CodigoCarrera,Nombre,Cupos,Requisitos")] Carrera carrera)
     {
-        if (carreraid != carrera.CarreraId)
-        {
+        if (id != carrera.CarreraId)
             return NotFound();
-        }
 
         if (ModelState.IsValid)
         {
@@ -97,54 +91,50 @@ public class CarrerasController : Controller
             catch (DbUpdateConcurrencyException)
             {
                 if (!CarreraExists(carrera.CarreraId))
-                {
                     return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(carrera);
     }
 
-    // GET: CARRERAS/Delete/5
-    public async Task<IActionResult> Delete(int? carreraid)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> Delete(int? id)
     {
-        if (carreraid == null)
-        {
+        if (id == null)
             return NotFound();
-        }
 
         var carrera = await _context.Carreras
-            .FirstOrDefaultAsync(m => m.CarreraId == carreraid);
+            .FirstOrDefaultAsync(m => m.CarreraId == id);
+
         if (carrera == null)
-        {
             return NotFound();
-        }
 
         return View(carrera);
     }
 
-    // POST: CARRERAS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? carreraid)
+    [Authorize(Roles = "Administrador")]
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        var carrera = await _context.Carreras.FindAsync(carreraid);
+        var carrera = await _context.Carreras.FindAsync(id);
+
         if (carrera != null)
         {
             _context.Carreras.Remove(carrera);
+            await _context.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool CarreraExists(int? carreraid)
+    private bool CarreraExists(int id)
     {
-        return _context.Carreras.Any(e => e.CarreraId == carreraid);
+        return _context.Carreras.Any(e => e.CarreraId == id);
     }
 }

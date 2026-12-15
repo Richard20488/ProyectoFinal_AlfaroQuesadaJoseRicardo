@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Models
 {
@@ -23,15 +25,19 @@ namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Models
         [Range(1, 500, ErrorMessage = "Los cupos deben estar entre 1 y 500")]
         public int Cupos { get; set; }
 
+        [Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar una carrera")]
         public int CarreraId { get; set; }
 
+        [ValidateNever]
         public Carrera Carrera { get; set; } = null!;
 
+        [Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar un docente")]
         public int DocenteId { get; set; }
 
+        [ValidateNever]
         public Docente Docente { get; set; } = null!;
 
-        public ICollection<Matricula> Matriculas { get; set; }
-            = new List<Matricula>();
+        [ValidateNever]
+        public ICollection<Matricula> Matriculas { get; set; } = new List<Matricula>();
     }
 }

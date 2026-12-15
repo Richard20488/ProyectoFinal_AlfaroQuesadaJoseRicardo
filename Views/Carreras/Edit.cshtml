@@ -1,50 +1,60 @@
+
 @model ProyectoFinal_AlfaroQuesadaJoseRicardo.Models.Carrera
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar carrera";
 }
 
-<h1>Edit</h1>
+<div class="container mt-4 mb-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <h2>Editar carrera</h2>
+        <p class="text-muted">Modifica la información de la carrera seleccionada.</p>
+        <hr />
 
-<h4>Carrera</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <form asp-action="Edit" method="post">
             <input type="hidden" asp-for="CarreraId" />
-            <div class="form-group">
-                <label asp-for="CodigoCarrera" class="control-label"></label>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="CodigoCarrera" class="form-label">Código de carrera</label>
                 <input asp-for="CodigoCarrera" class="form-control" />
                 <span asp-validation-for="CodigoCarrera" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label">Nombre de la carrera</label>
                 <input asp-for="Nombre" class="form-control" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Cupos" class="control-label"></label>
-                <input asp-for="Cupos" class="form-control" />
+
+            <div class="mb-3">
+                <label asp-for="Cupos" class="form-label">Cantidad de cupos</label>
+                <input asp-for="Cupos" class="form-control" type="number" />
                 <span asp-validation-for="Cupos" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Requisitos" class="control-label"></label>
-                <input asp-for="Requisitos" class="form-control" />
+
+            <div class="mb-3">
+                <label asp-for="Requisitos" class="form-label">Requisitos</label>
+                <textarea asp-for="Requisitos" class="form-control" rows="4"></textarea>
                 <span asp-validation-for="Requisitos" class="text-danger"></span>
             </div>
-            
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Index" class="btn btn-danger">
+                    Volver
+                </a>
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

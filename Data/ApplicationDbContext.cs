@@ -1,11 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using ProyectoFinal_AlfaroQuesadaJoseRicardo.Models;
 
 namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+        {
+        }
 
         public DbSet<Carrera> Carreras { get; set; }
 
@@ -20,6 +25,13 @@ namespace ProyectoFinal_AlfaroQuesadaJoseRicardo.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Estudiante>()
+                .HasOne<IdentityUser>()
+                .WithMany()
+                .HasForeignKey(e => e.IdentityUserId)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
 
             modelBuilder.Entity<Matricula>()
                 .HasOne(m => m.Estudiante)
